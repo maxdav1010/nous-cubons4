@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#1f3d2b">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <title>Cubage Bois Terrain V4</title>
+</head>
+<body>
+<header><h1>Cubage Bois Terrain</h1><p>V4 — essences rapides, exports classés, purge après export</p></header>
+<nav>
+  <button data-tab="saisie" class="active">Saisie</button>
+  <button data-tab="synthese">Synthèse</button>
+  <button data-tab="parametres">Paramètres</button>
+</nav>
+<main>
+<section id="saisie" class="tab active">
+  <div class="card">
+    <label>Chantier / parcelle</label>
+    <input id="chantier" placeholder="Ex. Longpont P12" />
+  </div>
+  <div class="card">
+    <h2>Essence</h2>
+    <p class="muted">Les essences ajoutées restent disponibles jusqu’à l’export ou la réinitialisation.</p>
+    <div id="essences" class="grid essence-grid buttons"></div>
+    <div id="essencePicker" class="picker hidden">
+      <label>Ajouter une essence à l’écran principal</label>
+      <select id="essenceSelect"></select>
+      <button id="confirmEssence" class="secondary">Ajouter cette essence</button>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Diamètre à 1,30 m <span id="diametreValue">—</span> cm</h2>
+    <div id="diametres" class="grid diameter-grid small buttons"></div>
+  </div>
+  <div class="card">
+    <h2>Hauteur bois d’œuvre <span id="hauteurValue">—</span> m</h2>
+    <div id="hauteurs" class="grid small buttons"></div>
+  </div>
+  <div class="card" id="cheneSupCard">
+    <h2>Chêne supérieur</h2>
+    <label class="toggle"><input type="checkbox" id="hasSup"> Bille de pied de qualité supérieure</label>
+    <div id="supOptions" class="hidden">
+      <h3>Hauteur qualité supérieure <span id="supHauteurValue">—</span> m</h3>
+      <div id="supHauteurs" class="grid small buttons"></div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>État / qualité optionnelle</h2>
+    <p class="muted">Si rien n’est sélectionné, l’arbre est considéré sain.</p>
+    <div id="qualites" class="grid buttons"></div>
+  </div>
+  <div class="card result">
+    <h2>Prévisualisation</h2>
+    <div id="preview">Sélectionnez une essence, un diamètre et une hauteur.</div>
+    <button id="addTree" class="primary">Ajouter l’arbre</button><button id="cancelEdit" class="secondary hidden">Annuler la modification</button>
+  </div>
+  <div class="card">
+    <h2>Derniers arbres modifiables</h2>
+    <div id="lastTrees"></div>
+  </div>
+</section>
+<section id="synthese" class="tab">
+  <div class="card"><h2>Synthèse par essence</h2><div id="summary"></div></div>
+  <div class="card"><h2>Feuilles d’export prévues</h2><p class="muted">Classement : essences au volume le plus fort, puis qualités décroissantes dans chaque essence.</p><div id="exportPlan"></div></div>
+  <div class="card actions"><button id="exportCsv">Exporter Excel / CSV</button><button id="printPdf">Exporter PDF</button><button id="clearAll" class="danger">⚠️ Réinitialisation</button></div>
+</section>
+<section id="parametres" class="tab">
+  <div class="card"><h2>Coefficient de tête</h2><input id="headCoeff" type="number" step="0.1"></div>
+  <div class="card"><h2>Prix par défaut €/m³</h2><p class="muted">Modifiables sur l’iPhone, sauvegardés localement.</p><div id="prices"></div><button id="saveSettings" class="primary">Enregistrer les paramètres</button></div>
+</section>
+<section id="printArea" class="print-only"></section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
